@@ -135,6 +135,5 @@ public:
 
 
 int main() {
-    Game g1;
-    g1.showMenu();
+
 }
