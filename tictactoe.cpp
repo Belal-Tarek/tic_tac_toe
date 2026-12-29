@@ -115,23 +115,23 @@ public:
 class AIPlayer : public Player {
 public:
     // +10 win, -10 loss, 0 otherwise
-    int evaluateBoard(const Board& board) const {
+    int evaluateBoard(const Board &board) const {
         char me = getSymbol();
         char opponent = (me == 'X') ? 'O' : 'X';
 
-        if (board.checkWin(me))       return 10;
+        if (board.checkWin(me)) return 10;
         if (board.checkWin(opponent)) return -10;
         return 0;
     }
 
     // try all moves and return the best score
-    int minimax(const Board& board, bool isMaximizing) const {
+    int minimax(const Board &board, bool isMaximizing) const {
         char me = getSymbol();
         char opponent = (me == 'X') ? 'O' : 'X';
 
-        if (board.checkWin(me))       return 10;
+        if (board.checkWin(me)) return 10;
         if (board.checkWin(opponent)) return -10;
-        if (board.isFull())           return 0;
+        if (board.isFull()) return 0;
 
         int best;
 
@@ -165,7 +165,7 @@ public:
     }
 
     // pick the empty cell with the highest score
-    void getBestMove(Board& board, int& row, int& col) const {
+    void getBestMove(Board &board, int &row, int &col) const {
         char me = getSymbol();
         char opponent = (me == 'X') ? 'O' : 'X';
 
@@ -188,7 +188,10 @@ public:
             }
         }
 
-        if (row == -1) { row = 0; col = 0; }
+        if (row == -1) {
+            row = 0;
+            col = 0;
+        }
     }
 };
 
@@ -233,6 +236,28 @@ private:
     Player *winner;
     bool exitRequested;
 
+    // private helper function PlayRound()
+    void playRound() {
+        reset();
+
+        while (true) {
+            board.display();
+
+            AIPlayer *ai = dynamic_cast<AIPlayer *>(currentPlayer);
+            if (ai != nullptr) {
+                handleAIMove(ai);
+            } else {
+                handleHumanMove(currentPlayer);
+            }
+
+            if (checkGameEnd()) {
+                break;
+            }
+
+            switchPlayer();
+        }
+    }
+
 public:
     Game() {
         player1 = nullptr;
@@ -259,6 +284,41 @@ public:
     Game(const Game &) = delete;
 
     Game &operator=(const Game &) = delete;
+
+    void start() {
+        while (true) {
+            showMenu();
+            if (exitRequested) {
+                cout << "Thanks for playing. Goodbye!\n";
+                return;
+            }
+
+            bool playAgain = true;
+            while (playAgain) {
+                playRound();
+                board.display();
+                displayResult();
+
+                while (true) {
+                    cout << "Play again? (y/n): ";
+                    string input;
+                    if (!getline(cin, input)) {
+                        exitRequested = true;
+                        return;
+                    }
+
+                    if (input.length() == 1 && (input[0] == 'y' || input[0] == 'Y')) {
+                        playAgain = true;
+                        break;
+                    } else if (input.length() == 1 && (input[0] == 'n' || input[0] == 'N')) {
+                        playAgain = false;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
 
     void showMenu() {
         string input;
@@ -353,8 +413,7 @@ public:
         player1Name = player1Name.empty() ? "Player1" : player1Name;
 
         player1 = new HumanPlayer(player1Name, 'X');
-        player2 = new AIPlayer("Computer", 'O' , difficulty);
-
+        player2 = new AIPlayer("Computer", 'O', difficulty);
     }
 
     void switchPlayer() {
