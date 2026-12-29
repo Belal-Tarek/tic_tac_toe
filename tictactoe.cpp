@@ -77,7 +77,7 @@ public:
                     cout << "Invalid choice. Please select 1-4.\n\n";
                     continue;
                 }
-            }else {
+            } else {
                 cout << "Invalid choice. Please select 1-4.\n\n";
                 continue;
             }
@@ -126,19 +126,31 @@ public:
         } while (!exitRequested);
     }
 
-    void setUpPvP() {
+    void setupPvP() {
+        string player1Name;
+        string player2Name;
+
+        cout << "Enter name for Player1 (X):" << endl;
+        getline(cin, player1Name);
+        player1Name = player1Name.empty() ? "Player1" : player1Name;
+
+        cout << "Enter name for Player2 (X):" << endl;
+        getline(cin, player2Name);
+        player2Name = player2Name.empty() ? "Player2" : player2Name;
+
+        player1  = new HumanPlayer(player1Name , 'X');
+        player2  = new HumanPlayer(player2Name , 'O');
     }
 
     void setUpPvc(Difficulty difficulty) {
     }
 
-    void switchPlayer () {
+    void switchPlayer() {
         if (currentPlayer == player1) {
             currentPlayer = player2;
-        }else {
+        } else {
             currentPlayer = player1;
         }
-
     }
 };
 
