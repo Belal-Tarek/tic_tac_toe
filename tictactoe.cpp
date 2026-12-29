@@ -226,7 +226,7 @@ public:
                     player2 = nullptr;
                     winner = nullptr;
                     currentPlayer = nullptr;
-                    setUpPvc(EASY);
+                    setupPvC(EASY);
                     return;
                 case 3:
                     delete player1;
@@ -235,7 +235,7 @@ public:
                     player2 = nullptr;
                     winner = nullptr;
                     currentPlayer = nullptr;
-                    setUpPvc(HARD);
+                    setupPvC(HARD);
                     return;
                 case 4:
                     delete player1;
@@ -268,20 +268,15 @@ public:
         player2 = new HumanPlayer(player2Name, 'O');
     }
 
-    void setUpPvc(Difficulty difficulty) {
+    void setupPvC(Difficulty difficulty) {
         string player1Name;
-        string player2Name;
 
         cout << "Enter name for Player1 (X):" << endl;
         getline(cin, player1Name);
         player1Name = player1Name.empty() ? "Player1" : player1Name;
 
-        cout << "Enter name for Player2 (X):" << endl;
-        getline(cin, player2Name);
-        player2Name = player2Name.empty() ? "Player2" : player2Name;
-
         player1 = new HumanPlayer(player1Name, 'X');
-        player2 = new AIPlayer(player2Name, 'O' , difficulty);
+        player2 = new AIPlayer("Computer", 'O' , difficulty);
 
     }
 
