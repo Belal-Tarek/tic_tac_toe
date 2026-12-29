@@ -9,75 +9,80 @@ using namespace std ;
 enum Difficulty { EASY, HARD };
 
 class Board {
-    private: 
-        char grid[3][3];
+private:
+    char grid[3][3];
 
-   public:
-       Board(){
-          reset();
-       }
-      int getSize() const{
+public:
+    Board() {
+        reset();
+    }
+
+    int getSize() const {
         return 3;
-      }
-      char getCell(int row,int col) const{
-        if(row< 0 || row >=3 || col< 0 || col >=3){
-            return' ';
+    }
+
+    char getCell(int row, int col) const {
+        if (row < 0 || row >= 3 || col < 0 || col >= 3) {
+            return ' ';
         }
         return grid[row][col];
-      }
-      void reset(){
-        for(int i=0;i < 3;i++){
-            for(int j= 0;j < 3;j++){
-                grid[i][j]= ' ';
+    }
+
+    void reset() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                grid[i][j] = ' ';
             }
         }
-      }
-      bool isValidMove(int row,int col) const{
-        if(row< 0 || row>= 3 || col< 0 || col>= 3){
+    }
+
+    bool isValidMove(int row, int col) const {
+        if (row < 0 || row >= 3 || col < 0 || col >= 3) {
             return false;
         }
-        if(grid[row][col]== ' '){
+        if (grid[row][col] == ' ') {
             return true;
         }
         return false;
-      }
-      bool makeMove(int row,int col,char symbol){
-        if(!isValidMove(row,col)){
-            return false; 
+    }
+
+    bool makeMove(int row, int col, char symbol) {
+        if (!isValidMove(row, col)) {
+            return false;
         }
-        grid[row][col]= symbol;
+        grid[row][col] = symbol;
         return true;
-      }
-      bool isFull() const{
-        for(int i=0;i < 3;i++){
-            for(int j=0; j< 3; j++){
-                if(grid[i][j]== ' '){
+    }
+
+    bool isFull() const {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (grid[i][j] == ' ') {
                     return false;
                 }
             }
-
         }
         return true;
-      }
-      bool checkWin(char symbol) const{
-        for(int i=0; i< 3; i++){
-            if(grid[i][0]== symbol && grid[i][1]== symbol && grid[i][2]== symbol){
-                return true;
-            }
-        }
-        for(int j=0; j<3; j++){
-            if(grid[0][j]== symbol && grid[1][j]== symbol &&grid[2][j]== symbol){
-                return true;
-            }
-        }
-        if(grid[0][0]== symbol && grid[1][1]== symbol &&grid[2][2]== symbol){
-                return true;
+    }
 
-      }
-      if(grid[0][2]== symbol && grid[1][1]== symbol &&grid[2][0]== symbol){
+    bool checkWin(char symbol) const {
+        for (int i = 0; i < 3; i++) {
+            if (grid[i][0] == symbol && grid[i][1] == symbol && grid[i][2] == symbol) {
                 return true;
-      }
-      return false;
+            }
+        }
+        for (int j = 0; j < 3; j++) {
+            if (grid[0][j] == symbol && grid[1][j] == symbol && grid[2][j] == symbol) {
+                return true;
+            }
+        }
+        if (grid[0][0] == symbol && grid[1][1] == symbol && grid[2][2] == symbol) {
+            return true;
+        }
+        if (grid[0][2] == symbol && grid[1][1] == symbol && grid[2][0] == symbol) {
+            return true;
+        }
+        return false;
     }
 };
 
@@ -88,19 +93,23 @@ protected:
     char symbol;
 
 public:
-Player(string n,char s){
-    name= n;
-    symbol= s;
-}
-virtual ~Player(){}
+    Player(string &n, char &s) {
+        name = n;
+        symbol = s;
+    }
 
-string getName() const{
-    return name;
-}
-char getSymbol() const{
-    return symbol;
-}
-virtual void getMove(int &row,int &col)= 0;
+    virtual ~Player() {
+    }
+
+    string getName() const {
+        return name;
+    }
+
+    char getSymbol() const {
+        return symbol;
+    }
+
+    virtual void getMove(int &row, int &col) = 0;
 };
 
 class AIPlayer : public Player {
@@ -108,34 +117,34 @@ class AIPlayer : public Player {
 
 class HumanPlayer : public Player {
 public:
-   HumanPlayer(string name,char symbol): Player(name,symbol){
-   }
+    HumanPlayer(string name, char symbol) : Player(name, symbol) {
+    }
 
-   void getMove(int &row, int &col) override{
-    string line;
+    void getMove(int &row, int &col) override {
+        string line;
 
-    while(true){
-        cout<< name<<"(" << symbol <<"),enter row and column";
-        
-        if(!getline(cin,line)){
-            row= -1;
-            col= -1;
-            return;
-        }
-        stringstream ss(line);
-        int r,c;
-        char extra;
+        while (true) {
+            cout << name << "(" << symbol << "),enter row and column";
 
-        if((ss >> r >>c) && !(ss >> extra)){
-            if(r >=1 && r<=3 &&c >=1 &&c <= 3){
-                row= r-1;
-                col= c-1;
+            if (!getline(cin, line)) {
+                row = -1;
+                col = -1;
                 return;
             }
+            stringstream ss(line);
+            int r, c;
+            char extra;
+
+            if ((ss >> r >> c) && !(ss >> extra)) {
+                if (r >= 1 && r <= 3 && c >= 1 && c <= 3) {
+                    row = r - 1;
+                    col = c - 1;
+                    return;
+                }
+            }
+            cout << "Invalid input.please enter two numbers between 1 and 3\n";
         }
-        cout<<"Invalid input.please enter two numbers between 1 and 3\n"; 
     }
-   }
 };
 
 class Game {
@@ -208,7 +217,7 @@ public:
                     player2 = nullptr;
                     winner = nullptr;
                     currentPlayer = nullptr;
-                    setUpPvP();
+                    setupPvP();
                     return;
                 case 2:
                     delete player1;
@@ -255,11 +264,25 @@ public:
         getline(cin, player2Name);
         player2Name = player2Name.empty() ? "Player2" : player2Name;
 
-        player1  = new HumanPlayer(player1Name , 'X');
-        player2  = new HumanPlayer(player2Name , 'O');
+        player1 = new HumanPlayer(player1Name, 'X');
+        player2 = new HumanPlayer(player2Name, 'O');
     }
 
     void setUpPvc(Difficulty difficulty) {
+        string player1Name;
+        string player2Name;
+
+        cout << "Enter name for Player1 (X):" << endl;
+        getline(cin, player1Name);
+        player1Name = player1Name.empty() ? "Player1" : player1Name;
+
+        cout << "Enter name for Player2 (X):" << endl;
+        getline(cin, player2Name);
+        player2Name = player2Name.empty() ? "Player2" : player2Name;
+
+        player1 = new HumanPlayer(player1Name, 'X');
+        player2 = new AIPlayer(player2Name, 'O' , difficulty);
+
     }
 
     void switchPlayer() {
