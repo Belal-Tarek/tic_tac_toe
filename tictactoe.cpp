@@ -113,6 +113,83 @@ public:
 };
 
 class AIPlayer : public Player {
+public:
+    // +10 win, -10 loss, 0 otherwise
+    int evaluateBoard(const Board& board) const {
+        char me = getSymbol();
+        char opponent = (me == 'X') ? 'O' : 'X';
+
+        if (board.checkWin(me))       return 10;
+        if (board.checkWin(opponent)) return -10;
+        return 0;
+    }
+
+    // try all moves and return the best score
+    int minimax(const Board& board, bool isMaximizing) const {
+        char me = getSymbol();
+        char opponent = (me == 'X') ? 'O' : 'X';
+
+        if (board.checkWin(me))       return 10;
+        if (board.checkWin(opponent)) return -10;
+        if (board.isFull())           return 0;
+
+        int best;
+
+        if (isMaximizing) {
+            best = -1000;
+            for (int r = 0; r < board.getSize(); ++r) {
+                for (int c = 0; c < board.getSize(); ++c) {
+                    char cell = board.getCell(r, c);
+                    if (cell == me || cell == opponent) continue;
+                    Board next(board);
+                    next.makeMove(r, c, me);
+                    int score = minimax(next, false);
+                    if (score > best) best = score;
+                }
+            }
+        } else {
+            best = 1000;
+            for (int r = 0; r < board.getSize(); ++r) {
+                for (int c = 0; c < board.getSize(); ++c) {
+                    char cell = board.getCell(r, c);
+                    if (cell == me || cell == opponent) continue;
+                    Board next(board);
+                    next.makeMove(r, c, opponent);
+                    int score = minimax(next, true);
+                    if (score < best) best = score;
+                }
+            }
+        }
+
+        return best;
+    }
+
+    // pick the empty cell with the highest score
+    void getBestMove(Board& board, int& row, int& col) const {
+        char me = getSymbol();
+        char opponent = (me == 'X') ? 'O' : 'X';
+
+        int bestScore = -1000;
+        row = -1;
+        col = -1;
+
+        for (int r = 0; r < board.getSize(); ++r) {
+            for (int c = 0; c < board.getSize(); ++c) {
+                char cell = board.getCell(r, c);
+                if (cell == me || cell == opponent) continue;
+                Board next(board);
+                next.makeMove(r, c, me);
+                int score = minimax(next, false);
+                if (score > bestScore) {
+                    bestScore = score;
+                    row = r;
+                    col = c;
+                }
+            }
+        }
+
+        if (row == -1) { row = 0; col = 0; }
+    }
 };
 
 class HumanPlayer : public Player {
