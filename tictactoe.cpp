@@ -140,6 +140,46 @@ public:
         }
 
     }
+
+    void handleHumanMove(Player *player) {
+        int row, col;
+        player->getMove(row, col);
+        while (!board.makeMove(row, col, player->getSymbol())) {
+            cout << "Invalid move. Try again.\n";
+            player->getMove(row, col);
+        }
+    }
+
+    void handleAIMove(AIPlayer *aiPlayer) {
+        int row, col;
+        aiPlayer->getMove(row, col);
+        board.makeMove(row, col, aiPlayer->getSymbol());
+    }
+
+    // call after a move and before switchPlayer()
+    bool checkGameEnd() {
+        if (board.checkWin(currentPlayer->getSymbol())) {
+            winner = currentPlayer;
+            return true;
+        }
+        return board.isFull();
+    }
+
+    void displayResult() const {
+        board.display();
+        if (winner) {
+            cout << winner->getName() << " (" << winner->getSymbol() << ") wins!\n";
+        } else {
+            cout << "It's a draw!\n";
+        }
+    }
+
+    // same players, empty board, player1 starts
+    void reset() {
+        board.reset();
+        winner = nullptr;
+        currentPlayer = player1;
+    }
 };
 
 
