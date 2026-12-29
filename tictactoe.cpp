@@ -84,11 +84,23 @@ public:
         }
         return false;
     }
+    void display() const{
+        cout<< "    1   2   3\n";
+        for(int i= 0;i< 3; i++){
+            cout<< i+1 << "   ";
+            for(int j= 0;j< 3; j++){
+                cout<< grid[i][j];
+                if(j< 2) cout<< " | ";
+            }
+            cout<< "\n";
+            if(i< 2) cout<< "   ---+---+---\n";
+        }
+    }
 };
 
 /// abstract class, and it is the parent of AIPlayer , HumanPlayer classes
 class Player {
-protected:
+private:
     string name;
     char symbol;
 
@@ -97,19 +109,19 @@ public:
         name = n;
         symbol = s;
     }
+    
+    virtual ~Player() {}
 
-    virtual ~Player() {
-    }
-
-    string getName() const {
+    string getName() const{
         return name;
     }
-
-    char getSymbol() const {
+    void setName(string n){
+        name= n;
+    }
+    char getSymbol()const{
         return symbol;
     }
-
-    virtual void getMove(int &row, int &col) = 0;
+    virtual void getMove(int &row,int &col)= 0;
 };
 
 class AIPlayer : public Player {
@@ -201,7 +213,7 @@ public:
         string line;
 
         while (true) {
-            cout << name << "(" << symbol << "),enter row and column";
+            cout << getName() << "(" << getSymbol() << "),enter row and column(1-3)";
 
             if (!getline(cin, line)) {
                 row = -1;
