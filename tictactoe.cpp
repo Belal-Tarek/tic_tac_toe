@@ -125,7 +125,48 @@ public:
 };
 
 class AIPlayer : public Player {
+
+private:
+    Difficulty difficulty;
+
 public:
+    AIPlayer(string name, char symbol, Difficulty difficulty)
+        : Player(name, symbol), difficulty(difficulty) {
+    }
+
+    void setDifficulty(Difficulty difficulty) {
+        this->difficulty = difficulty;
+    }
+
+void getMove(int &row, int &col) override {
+    row = -1;
+    col = -1;
+}
+
+void getRandomMove(Board &board, int &row, int &col) {
+    vector<pair<int, int>> emptyCells;
+
+    for (int r = 0; r < board.getSize(); r++) {
+        for (int c = 0; c < board.getSize(); c++) {
+            if (board.getCell(r, c) == ' ') {
+                emptyCells.push_back(make_pair(r, c));
+            }
+        }
+    }
+
+    if (emptyCells.empty()) {
+        row = -1;
+        col = -1;
+        return;
+    }
+
+    int index = rand() % emptyCells.size();
+
+    row = emptyCells[index].first;
+    col = emptyCells[index].second;
+}
+
+
     // +10 win, -10 loss, 0 otherwise
     int evaluateBoard(const Board &board) const {
         char me = getSymbol();
